@@ -17,7 +17,7 @@ import Navbar from "./components/Navbar";
 import StudentForm from "./components/StudentForm";
 import StudentList from "./components/StudentList";
 
-const API_URL = "http://localhost:5000/api/students";
+const API_URL = "https://student-management-system-u94w.onrender.com/api/students";
 
 function App() {
   const [students, setStudents] = useState([]);

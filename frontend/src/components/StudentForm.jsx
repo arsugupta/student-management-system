@@ -12,7 +12,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/students";
+const API_URL = "https://student-management-system-u94w.onrender.com/api/students";
 
 const StudentForm = ({
   onAddStudent,
