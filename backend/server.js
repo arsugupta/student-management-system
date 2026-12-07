@@ -1,3 +1,6 @@
+
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
 const { MongoClient, ObjectId } = require("mongodb");
@@ -7,12 +10,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
-// MongoDB connection
-const mongoUrl = "mongodb://127.0.0.1:27017";
+// MongoDB Atlas connection
+const mongoUrl = process.env.MONGODB_URI;
+if (!mongoUrl) {
+    throw new Error("MONGODB_URI is missing from environment variables");
+}
 const client = new MongoClient(mongoUrl);
-
 const dbName = "student_management";
 
 let db;
@@ -21,14 +26,15 @@ async function connectDB() {
     try {
         await client.connect();
 
-        console.log("MongoDB connected successfully!");
+        console.log("MongoDB Atlas connected successfully!");
 
         db = client.db(dbName);
 
         console.log(`Database selected: ${dbName}`);
 
     } catch (error) {
-        console.log("MongoDB connection failed:", error);
+        console.error("MongoDB connection failed:", error);
+        process.exit(1);
     }
 }
 
@@ -56,6 +62,7 @@ app.get("/api/students", async (req, res) => {
     }
 });
 
+// Add student
 app.post("/api/students", async (req, res) => {
     try {
         const student = req.body;
@@ -78,10 +85,10 @@ app.post("/api/students", async (req, res) => {
     }
 });
 
+// Update student
 app.put("/api/students/:id", async (req, res) => {
     try {
         const id = req.params.id;
-
         const updatedStudent = req.body;
 
         const result = await db
@@ -132,8 +139,6 @@ app.delete("/api/students/:id", async (req, res) => {
                 _id: new ObjectId(id)
             });
 
-        console.log("Delete result:", result);
-
         if (result.deletedCount === 0) {
             return res.status(404).json({
                 message: "Student not found"
@@ -154,8 +159,19 @@ app.delete("/api/students/:id", async (req, res) => {
     }
 });
 
-app.listen(PORT, async () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+// Start server after database connection
+async function startServer() {
+    try {
+        await connectDB();
 
-    await connectDB();
-});
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Server startup failed:", error);
+        process.exit(1);
+    }
+}
+
+startServer();
