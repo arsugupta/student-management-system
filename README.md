@@ -1,6 +1,14 @@
 # 🎓 StudentHub – Student Management System
 
-A full-stack Student Management System built using **React, Node.js, Express.js, and MongoDB**. StudentHub provides a simple and user-friendly interface to manage student records with real-time database operations.
+A full-stack Student Management System built using **React, Node.js, Express.js, and MongoDB**. StudentHub provides a clean, responsive interface for managing student records with cloud database integration and RESTful APIs.
+
+## 🌐 Live Demo
+
+**Live Website:** [StudentHub](https://student-management-frontend-17qh.onrender.com)
+
+**Backend API:** [StudentHub API](https://student-management-system-u94w.onrender.com)
+
+**GitHub Repository:** [Student Management System](https://github.com/arsugupta/student-management-system)
 
 ## 📸 Project Screenshots
 
@@ -15,7 +23,7 @@ A full-stack Student Management System built using **React, Node.js, Express.js,
 - Add new student records
 - View all registered students
 - Update existing student details
-- Delete student records
+- Delete student records with confirmation
 - Search students by name, email, course, or phone
 - Filter students by course
 - Dashboard statistics:
@@ -24,21 +32,26 @@ A full-stack Student Management System built using **React, Node.js, Express.js,
   - Average student age
 - Form validation
 - Success and error notifications
-- MongoDB database integration
+- MongoDB Atlas cloud database integration
 - Responsive user interface
+- Loading and error states
+- Live frontend and backend deployment
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | React | Frontend UI |
+| Vite | Frontend build tool |
 | Tailwind CSS | Styling |
 | Lucide React | Icons |
 | React Hot Toast | Notifications |
 | Node.js | Backend runtime |
 | Express.js | REST API |
-| MongoDB | Database |
+| MongoDB Atlas | Cloud database |
+| MongoDB Node.js Driver | Database connectivity |
 | Git & GitHub | Version control |
+| Render | Deployment |
 
 ## 📁 Project Structure
 
@@ -46,7 +59,6 @@ A full-stack Student Management System built using **React, Node.js, Express.js,
 student-management-system/
 │
 ├── backend/
-│   ├── node_modules/
 │   ├── package.json
 │   ├── package-lock.json
 │   └── server.js
@@ -72,7 +84,7 @@ student-management-system/
 └── README.md
 ```
 
-## ⚙️ Installation & Setup
+## ⚙️ Local Installation & Setup
 
 ### 1. Clone the Repository
 
@@ -84,21 +96,25 @@ git clone https://github.com/arsugupta/student-management-system.git
 cd student-management-system
 ```
 
-### 2. Start MongoDB
+### 2. Configure MongoDB Atlas
 
-Make sure MongoDB is installed and running locally.
+Create a MongoDB Atlas cluster and database user.
 
-The application uses:
-
-```text
-mongodb://127.0.0.1:27017
-```
-
-Database name:
+Create a database named:
 
 ```text
 student_management
 ```
+
+Create a file named `.env` inside the `backend` folder:
+
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+```
+
+Replace the example value with your own MongoDB Atlas connection string.
+
+**Important:** Never upload your `.env` file or database credentials to GitHub.
 
 ### 3. Setup Backend
 
@@ -115,7 +131,7 @@ Start the backend server:
 node server.js
 ```
 
-Backend runs at:
+Backend runs locally at:
 
 ```text
 http://localhost:5000
@@ -144,7 +160,9 @@ http://localhost:5173
 
 ## 🔗 API Endpoints
 
-Base URL: `http://localhost:5000/api/students`
+**Local Base URL:** `http://localhost:5000/api/students`
+
+**Live Base URL:** `https://student-management-system-u94w.onrender.com/api/students`
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -157,17 +175,25 @@ Base URL: `http://localhost:5000/api/students`
 
 - Database: `student_management`
 - Collection: `students`
-- Database: MongoDB
+- Database platform: MongoDB Atlas
 
-Student records are stored in MongoDB and retrieved through the Express REST API.
+Student records are stored in MongoDB Atlas and accessed through the Express REST API.
 
-## 🚀 Future Improvements
+## 🚀 Deployment
 
-- User authentication
+The project is deployed using Render:
+
+- **Frontend:** React application hosted as a static site.
+- **Backend:** Node.js and Express REST API hosted as a web service.
+- **Database:** MongoDB Atlas cloud database.
+
+## 🔮 Future Improvements
+
+- User authentication and authorization
 - Admin dashboard
 - Pagination
 - Advanced student filtering
-- Cloud deployment
+- Improved reporting and analytics
 
 ## 👨‍💻 Author
 
